@@ -1,5 +1,24 @@
 # Changelog
 
+# [4.0.0](https://github.com/AdGem/iOS-SDK/compare/3.6.0...4.0.0) (2026-12-10)
+
+
+### Features
+
+* configure, show and close with one listener, and no rewards on the device ([#311](https://github.com/AdGem/iOS-SDK/issues/311)) ([82f052c](https://github.com/AdGem/iOS-SDK/commit/82f052c53ae95959008079946f6a96d5595f98cb))
+
+### BREAKING CHANGES
+
+* Upgrading from 3.x means code changes. Follow the migration guide, https://docs.adgem.com/docs/resources/migrations/ios-sdk-v3-migration
+  - **New entry point.** `AdGem.initialize(configuration:)` and `AdGemConfiguration` are removed. Call `AdGem.configure(appId:listener:)` once at launch, `AdGem.showOfferwall(from:player:)` to show the wall over the view controller you pass, and `AdGem.close()` on logout. Wrapper SDKs use the `configure` overload that takes `frameworkName`, `frameworkVersion` and `frameworkSdkVersion`.
+  - **The player goes with every show.** `AdGem.setPlayer(_:)` is removed: pass an `AdGemPlayerMetadata` to each `showOfferwall`. The new, optional `AdGem.prepare(player:)` starts the session early so the first show is faster.
+  - **One listener.** `AdGem.delegate`, `AdGemDelegate`, `addEventListener(_:)` and `removeEventListener(_:)` are replaced by one `AdGemEventListener`, passed to `configure` and held strongly until `close()`. `AdGemEventKind` gains `offerwallLoaded` (with `count`) and `offerwallFailed` (with `error` and `reason`), and `offerwallClosed` now carries a `reason`.
+  - **No rewards on the device.** `offerwallRewardReceived(amount:)`, `AdGemEventKind.rewardReceived` and the reward fields of `AdGemEvent` (`amount`, `campaignId`, `user`, `signature`, `rewardRef`, `source`) are removed, and the SDK no longer polls for completions. Credit players from the server postback, https://docs.adgem.com/docs/integrate/reward-mechanism/postbacks-v3
+  - **No state getter.** `AdGem.state` and `AdGemState` are removed; use `AdGem.isConfigured`. A show made while the session is still loading now waits for it, for at most 5 seconds, behind the SDK's own loader.
+  - **Errors.** `AdGemErrorCode.notInitialized` is now `notConfigured`, and `notReady` is now `noScreen`, with a new meaning: the view controller is not in a window, or the player has no ID. `internalError` (4) is removed.
+  - `AdGem.prodBaseURL` is removed. In Objective-C, `AdGemPlayerMetadata.Builder` is now `AdGemPlayerMetadataBuilder`; the Swift name is unchanged.
+  - **The wall follows the host's orientation.** It takes the orientations of the view controller that presents it; in 3.x it took them from the orientation the server sent with the session.
+
 # [3.6.0](https://github.com/AdGem/iOS-SDK/compare/3.5.0...3.6.0) (2026-11-13)
 
 

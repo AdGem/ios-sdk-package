@@ -23,30 +23,24 @@ Add this package to your Xcode project:
 ```swift
 import AdGemSdk
 
-// 1. Set the delegate and initialize the SDK as early as possible
-//    (e.g. in application(_:didFinishLaunchingWithOptions:)).
-//    initialize() does not hit the network.
-AdGem.delegate = self
-AdGem.initialize(configuration: AdGemConfiguration(appId: "YOUR_APP_ID"))
+// 1. Configure as early as possible (e.g. in application(_:didFinishLaunchingWithOptions:)),
+//    with the listener that hears the offerwall. configure() does not hit the network.
+//    The listener is held strongly until close(): pass a long-lived object.
+AdGem.configure(appId: "YOUR_APP_ID", listener: self)
 
-// 2. Once the player's identity is known, set the player.
-//    This triggers the session and makes the offerwall available.
-let metadata = AdGemPlayerMetadata.Builder(playerId: "player-123")
+// 2. Present the offerwall over a view controller, for a player.
+//    The player travels with every show.
+let player = AdGemPlayerMetadata.Builder(playerId: "player-123")
     .age(25)
     .build()
-AdGem.setPlayer(metadata)
+AdGem.showOfferwall(from: viewController, player: player)
 
-// 3. Show the offerwall.
-AdGem.showOfferwall()
-
-// 4. Switch identity at any time by calling setPlayer with a different player ID.
-AdGem.setPlayer(
-    AdGemPlayerMetadata.Builder(playerId: "player-456").build()
-)
-
-// 5. Tear down the SDK on logout or when you need a clean slate.
+// 3. Tear down the SDK on logout or when you need a clean slate. It releases the listener.
 AdGem.close()
 ```
+
+The first show for a player waits for the session behind a loader, for at most 5 seconds; after that
+the offerwall opens at once. To have it ready before the player taps, call `AdGem.prepare(player:)`.
 
 ## Documentation
 
