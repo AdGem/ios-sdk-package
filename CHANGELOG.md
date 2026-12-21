@@ -1,5 +1,10 @@
 # Changelog
 
+## [4.0.1](https://github.com/AdGem/iOS-SDK/compare/4.0.0...4.0.1) (2026-12-21)
+
+
+No changes since the previous release other than the version bump.
+
 # [4.0.0](https://github.com/AdGem/iOS-SDK/compare/3.6.0...4.0.0) (2026-12-10)
 
 

@@ -10,8 +10,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "AdGemSdk",
-            url: "https://adgem-framework.s3.amazonaws.com/iOS-4.0.0.zip",
-            checksum: "92737e0dc2d2d9ef474183e529ba3040d74c2a35e895802b9ab858921a05181b"
+            url: "https://adgem-framework.s3.amazonaws.com/iOS-4.0.1.zip",
+            checksum: "8a3f81e9e3560242569e3111e91cb0272d707d1c28525fe91f3b0a56163d0caa"
         )
     ]
 )
